@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yussef Ahmed Othman — Full-Stack Software Engineer</title>
+<meta name="description" content="Full-Stack Software Engineer. I design and build complete applications on my own — front end, back end, and infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #262422;
+    color: #F4F1EA;
+    font-family: 'Hanken Grotesk', 'Styrene B', Inter, -apple-system, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-wrap: pretty;
+  }
+  a { color: #8CBBAA; text-decoration: none; }
+  a:hover { color: #F4F1EA; }
+  ::selection { background: #3F6D5E; color: #F4F1EA; }
+  img { display: block; }
+  :focus-visible { outline: 2px solid #3F6D5E; outline-offset: 3px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px) 0; }
+
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 56px);
+    padding: clamp(56px, 12vh, 120px) 0 clamp(64px, 10vh, 110px);
+    border-bottom: 1px solid #46433C;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 4vw, 34px); }
+  .eyebrow .dot { width: 9px; height: 9px; background: #3F6D5E; display: block; }
+  .eyebrow span.label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A39E93; }
+  h1.name {
+    margin: 0; font-family: 'Newsreader', 'Tiempos Headline', Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: clamp(54px, 11vw, 148px); line-height: 0.92; letter-spacing: -0.02em;
+  }
+  h1.name em { font-weight: 300; color: #F4F1EA; font-style: italic; }
+
+  .hero-lower { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .bio { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #CFC9BC; max-width: 46ch; }
+
+  .contact-list { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #46433C; }
+  .contact-list a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px 4px; border-bottom: 1px solid #46433C; font-size: 15px; color: #F4F1EA;
+    transition: color .15s ease, padding-left .15s ease;
+  }
+  .contact-list a:hover { color: #8CBBAA; padding-left: 12px; }
+  .contact-list a .left { display: flex; align-items: center; gap: 10px; }
+  .contact-list a .left img { width: 17px; height: 17px; opacity: .92; }
+  .contact-list a .url { color: #A39E93; font-size: 13px; }
+
+  section.block { padding: clamp(56px, 10vh, 104px) 0 clamp(48px, 9vh, 96px); border-bottom: 1px solid #46433C; }
+  section.block.last { border-bottom: none; padding-bottom: clamp(56px, 10vh, 104px); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .section-head span.num { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #A39E93; white-space: nowrap; }
+  .section-head .rule { flex: 1; height: 1px; background: #46433C; }
+
+  .skill-groups { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 40px); }
+  .skill-group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .skill-group-head h3 {
+    margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: clamp(20px, 2vw, 25px); color: #F4F1EA; white-space: nowrap;
+  }
+  .skill-group-head .rule { flex: 1; height: 1px; background: #35322D; }
+  .skill-group-head .count { font-size: 12px; letter-spacing: 0.14em; color: #A39E93; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-pill {
+    display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 12px;
+    background: #302E2A; border: 1px solid #46433C; border-radius: 2px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .skill-pill:hover { border-color: #3F6D5E; background: #35332E; }
+  .skill-pill img { width: 17px; height: 17px; opacity: .92; }
+  .skill-pill span { font-size: 14.5px; color: #E4DFD5; white-space: nowrap; }
+
+  .work-list { border-top: 1px solid #46433C; }
+  article.work-item {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+    padding: clamp(24px, 3.5vw, 38px) 0; border-bottom: 1px solid #46433C;
+    transition: background .15s ease;
+  }
+  article.work-item:hover { background: #2B2926; }
+  .work-inner { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; align-items: start; }
+  .work-n { font-family: 'Newsreader', Georgia, serif; font-size: 15px; color: #3F6D5E; letter-spacing: 0.08em; padding-top: 10px; }
+  .work-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(16px, 3vw, 48px); align-items: start; }
+  .work-title-block h3 {
+    margin: 0 0 6px; font-family: 'Newsreader', 'Tiempos Headline', Georgia, serif; font-weight: 400;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -0.01em;
+  }
+  .work-title-block .kind { margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8CBBAA; }
+  .work-detail { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+  .work-detail .desc { margin: 0; font-size: 16px; line-height: 1.65; color: #B9B3A7; max-width: 58ch; }
+  .work-detail .tags { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A39E93; }
+
+  @media (max-width: 640px) {
+    .work-inner { grid-template-columns: 1fr; }
+    .work-n { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span class="label">Full-Stack Software Engineer</span></div>
+      <h1 class="name">Yussef Ahmed<br><em>Othman</em></h1>
+    </div>
+    <div class="hero-lower">
+      <p class="bio">I like taking a project from a blank page to something people actually use — the interface, the backend holding it together, and every small decision in between. I'm not tied to one stack; I pick up whatever a project calls for and get comfortable with it fast. Everything on this page, I built entirely on my own.</p>
+      <div class="contact-list">
+        <a href="https://github.com/uosf19" target="_blank" rel="noopener">
+          <span class="left"><img src="https://cdn.simpleicons.org/github/C6C0B4" alt="" width="17" height="17">GitHub</span>
+          <span class="url">github.com/uosf19</span>
+        </a>
+        <a href="https://linkedin.com/in/uosf" target="_blank" rel="noopener">
+          <span class="left"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg" alt="" width="17" height="17" style="filter: invert(1) brightness(0.82);">LinkedIn</span>
+          <span class="url">linkedin.com/in/uosf</span>
+        </a>
+        <a href="mailto:yussefosman@gmail.com">
+          <span class="left"><img src="https://cdn.simpleicons.org/gmail/C6C0B4" alt="" width="17" height="17">Email</span>
+          <span class="url">yussefosman@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-head"><span class="num">01 — Skills</span><span class="rule"></span></div>
+    <div class="skill-groups">
+
+      <div>
+        <div class="skill-group-head"><h3>Front-End</h3><span class="rule"></span><span class="count">07</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/react/C6C0B4"><span>React</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/typescript/C6C0B4"><span>TypeScript</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/nextdotjs/C6C0B4"><span>Next.js</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/flutter/C6C0B4"><span>Flutter</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/dart/C6C0B4"><span>Dart</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/electron/C6C0B4"><span>Electron</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/framer/C6C0B4"><span>Framer Motion</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-head"><h3>Back-End &amp; Data</h3><span class="rule"></span><span class="count">08</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/nodedotjs/C6C0B4"><span>Node.js</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/express/C6C0B4"><span>Express</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/socketdotio/C6C0B4"><span>Socket.IO</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/supabase/C6C0B4"><span>Supabase</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/firebase/C6C0B4"><span>Firebase</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/googlecloud/C6C0B4"><span>Google Cloud Platform</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/sqlite/C6C0B4"><span>SQLite</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/python/C6C0B4"><span>Python</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-head"><h3>DevOps &amp; Tooling</h3><span class="rule"></span><span class="count">04</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/git/C6C0B4"><span>Git</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/vercel/C6C0B4"><span>Vercel</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/docker/C6C0B4"><span>Docker</span></div>
+          <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" style="filter: grayscale(1) brightness(1.7);"><span>Playwright</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-head"><h3>Design Tools</h3><span class="rule"></span><span class="count">03</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/figma/C6C0B4"><span>Figma</span></div>
+          <div class="skill-pill"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/canva.svg" style="filter: invert(1) brightness(0.82);"><span>Canva</span></div>
+          <div class="skill-pill"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/adobephotoshop.svg" style="filter: invert(1) brightness(0.82);"><span>Photoshop</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-head"><h3>AI &amp; Tools</h3><span class="rule"></span><span class="count">05</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/claude/C6C0B4"><span>Claude</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/githubcopilot/C6C0B4"><span>GitHub Copilot</span></div>
+          <div class="skill-pill"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openai.svg" style="filter: invert(1) brightness(0.82);"><span>Codex</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/googlegemini/C6C0B4"><span>Gemini</span></div>
+          <div class="skill-pill"><img src="https://cdn.simpleicons.org/v0/C6C0B4" onerror="this.style.display='none'"><span>v0</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block last">
+    <div class="section-head"><span class="num">02 — Selected Work</span><span class="rule"></span></div>
+    <div class="work-list">
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">01</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>Arena20</h3><p class="kind">Full-Stack ERP &amp; POS System</p></div>
+            <div class="work-detail">
+              <p class="desc">A 3-role desktop application for restaurant and hourly-room billing, with an offline-first data layer that syncs across every terminal on the network in real time, shipped as an auto-updating Windows app.</p>
+              <p class="tags">Electron&nbsp;&nbsp;·&nbsp;&nbsp;React&nbsp;&nbsp;·&nbsp;&nbsp;Socket.IO&nbsp;&nbsp;·&nbsp;&nbsp;Supabase&nbsp;&nbsp;·&nbsp;&nbsp;Canva&nbsp;&nbsp;·&nbsp;&nbsp;Photoshop&nbsp;&nbsp;·&nbsp;&nbsp;v0.dev</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">02</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>GOATs</h3><p class="kind">Sports Facility Booking App</p></div>
+            <div class="work-detail">
+              <p class="desc">A feature-heavy mobile app for bookings, waitlists, staff QR check-in, and a loyalty wallet — fully bilingual with true Arabic RTL support across 20+ feature areas.</p>
+              <p class="tags">Flutter&nbsp;&nbsp;·&nbsp;&nbsp;Dart&nbsp;&nbsp;·&nbsp;&nbsp;Supabase&nbsp;&nbsp;·&nbsp;&nbsp;Canva&nbsp;&nbsp;·&nbsp;&nbsp;Photoshop</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">03</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>GOATs WhatsApp Bridge Server</h3><p class="kind">Containerized Microservice</p></div>
+            <div class="work-detail">
+              <p class="desc">A standalone, containerized microservice that sends OTP and notification messages over WhatsApp for the GOATs app.</p>
+              <p class="tags">Node.js&nbsp;&nbsp;·&nbsp;&nbsp;Docker&nbsp;&nbsp;·&nbsp;&nbsp;WhatsApp Cloud API</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">04</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>Pedal Express</h3><p class="kind">Bicycle Courier App</p></div>
+            <div class="work-detail">
+              <p class="desc">Designed in Figma, then built through to production: separate flows for customers, couriers, and admins, with live map tracking and OTP phone verification.</p>
+              <p class="tags">React&nbsp;&nbsp;·&nbsp;&nbsp;Firebase&nbsp;&nbsp;·&nbsp;&nbsp;Leaflet&nbsp;&nbsp;·&nbsp;&nbsp;Vercel</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">05</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>Time &amp; Room Billing System</h3><p class="kind">Bilingual Desktop App</p></div>
+            <div class="work-detail">
+              <p class="desc">A bilingual desktop app for hourly room-rental billing — live timers, PIN-protected admin actions, and receipt printing. Its core ideas later grew into Arena20.</p>
+              <p class="tags">Python&nbsp;&nbsp;·&nbsp;&nbsp;CustomTkinter&nbsp;&nbsp;·&nbsp;&nbsp;PyInstaller</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <div class="work-inner">
+          <span class="work-n">06</span>
+          <div class="work-body">
+            <div class="work-title-block"><h3>Biometric Analysis Hardware Prototype</h3><p class="kind">Embedded Hardware</p></div>
+            <div class="work-detail">
+              <p class="desc">A hardware module for biometric analysis, built from scratch — transmitter/receiver configuration and embedded firmware.</p>
+              <p class="tags">ESP32&nbsp;&nbsp;·&nbsp;&nbsp;Embedded Systems</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
