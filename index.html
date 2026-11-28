@@ -212,19 +212,10 @@
           <div class="work-body">
             <div class="work-title-block"><h3>The One</h3><p class="kind">ERP SaaS · In active development</p></div>
             <div class="work-detail">
-              <p class="desc">A connected ERP ecosystem for restaurants and cafés, designed for hybrid deployment, multiple organizations and branches, and Arabic/English interfaces.</p>
-              <p class="desc"><strong>Web app:</strong> Angular/TypeScript administration for branches, warehouses, catalog and memberships, with Material/CDK, RxJS and RTL/LTR support. The current read-only shell uses fixtures; live API integration is pending.</p>
-              <p class="desc"><strong>Mobile app:</strong> Planned Flutter/Dart Android/iOS workspace for online management, using MVVM/repositories, go_router and scoped provider. A separately enrolled POS profile has its own device and action permissions.</p>
-              <p class="desc"><strong>Native POS:</strong> Planned independent Flutter clients on Windows, Android and iOS, sharing Dart domain/storage/sync modules and Drift/encrypted SQLite. Mobile POS does not require a Windows host. Hardware and OS adapters stay platform-specific.</p>
-              <p class="desc"><strong>Core platform:</strong> C#/.NET, ASP.NET Core, EF Core/Npgsql and PostgreSQL. Implemented foundations include identity sessions/CSRF, scoped read APIs, permissions, tenant row-level security and real-database integration tests. The worker is currently a skeleton.</p>
-              <details>
-                <summary style="cursor:pointer;color:#8CBBAA;font-size:16px">How the stacks connect</summary>
-                <p class="desc" style="margin-top:14px"><strong>API contracts:</strong> Angular HttpClient and Flutter repository adapters call the .NET API using versioned OpenAPI/JSON Schema contracts and compatibility fixtures across TypeScript, Dart and C#. The API enforces organization, branch and action permissions before accessing PostgreSQL.</p>
-                <p class="desc" style="margin-top:14px"><strong>Planned offline sync:</strong> the POS commits sale, payment, print intent and outbound command in one encrypted SQLite transaction, then pushes retryable batches. Stable IDs/fingerprints support safe replay; cursor-based pulls catch up after notifications, reconnects, periodic checks or “Sync now.” Management web/mobile remain online.</p>
-                <p class="desc" style="margin-top:14px"><strong>Planned central processing:</strong> one PostgreSQL transaction saves the business effect, recorded result and outbox event. A .NET worker consumes durable events for reporting projections and integration adapters.</p>
-              </details>
-              <p class="desc">Current stage: separate .NET and Angular foundations. API/UI integration, mobile/POS clients, synchronization, sales, inventory and hardware acceptance are still under development. Source remains private.</p>
-              <p class="tags">C# · .NET · PostgreSQL · Angular · Flutter / Dart · SQLite</p>
+              <p class="desc">Developing an ERP SaaS product for restaurants and cafés, bringing web administration, mobile management and native point-of-sale applications into one product ecosystem.</p>
+              <p class="desc">Built initial backend and web administration foundations, with a focus on maintainability, user access management and Arabic/English interfaces.</p>
+              <p class="desc">Contributing across product planning, interface design, development, technical documentation and automated testing. Mobile and POS applications remain planned development work.</p>
+              <p class="tags">C# / .NET, ASP.NET Core, Entity Framework Core, PostgreSQL, Angular, TypeScript; Flutter/Dart (planned clients)</p>
             </div>
           </div>
         </div>
